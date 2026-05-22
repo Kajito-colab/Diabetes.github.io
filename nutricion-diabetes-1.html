@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Nutrimental | Prevención de Diabetes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --verde-salud: #1a6b4a;
+    --verde-claro: #2d9e6e;
+    --verde-menta: #e8f5ef;
+    --crema: #faf7f2;
+    --ocre: #c47a2b;
+    --rojo-bajo: #e85454;
+    --rojo-medio: #e8a654;
+    --verde-bien: #4caf50;
+    --texto: #1c2b22;
+    --texto-suave: #4a6356;
+    --borde: #c5ddd2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--crema);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--verde-salud);
+    color: white;
+    padding: 60px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+  .badge {
+    display: inline-block;
+    background: var(--ocre);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: italic; color: #7fd4aa; }
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.78);
+    max-width: 580px;
+    font-weight: 300;
+  }
+  .hero-meta {
+    display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap;
+  }
+  .hero-meta-item { display: flex; flex-direction: column; }
+  .hero-meta-item span:first-child {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #7fd4aa;
+  }
+  .hero-meta-item span:last-child { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+
+  /* INTRO */
+  .intro-section {
+    background: white;
+    border-bottom: 1px solid var(--borde);
+  }
+  .intro-inner {
+    max-width: 960px; margin: 0 auto;
+    padding: 36px 40px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: center;
+  }
+  .intro-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; margin-bottom: 12px; color: var(--verde-salud);
+  }
+  .intro-text p { color: var(--texto-suave); font-size: 0.95rem; }
+  .ig-legend {
+    background: var(--verde-menta);
+    border: 1px solid var(--borde);
+    border-radius: 8px; padding: 24px;
+  }
+  .ig-legend h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--verde-salud); margin-bottom: 16px;
+  }
+  .ig-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  }
+  .ig-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .ig-dot.bajo { background: var(--verde-bien); }
+  .ig-dot.medio { background: var(--rojo-medio); }
+  .ig-dot.alto { background: var(--rojo-bajo); }
+  .ig-row span { font-size: 0.88rem; color: var(--texto-suave); }
+  .ig-row strong { color: var(--texto); }
+
+  /* MAIN */
+  .main-content { max-width: 960px; margin: 0 auto; padding: 48px 40px; }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--verde-salud);
+    margin-bottom: 32px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--verde-claro);
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(26,107,74,0.12);
+    transform: translateY(-3px);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--borde);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .card-emoji { font-size: 2rem; line-height: 1; }
+  .card-title-wrap {}
+  .card-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem; color: var(--verde-salud);
+  }
+  .card-category {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--texto-suave);
+  }
+
+  .card-body { padding: 18px 22px; }
+
+  /* IG Badge */
+  .ig-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
+  }
+  .ig-badge.bajo { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .ig-badge.medio { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
+  .ig-badge.alto { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+
+  /* Nutrientes */
+  .nutrientes-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--texto-suave); margin-bottom: 8px;
+  }
+  .nutriente-row {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 5px 0;
+    border-bottom: 1px dotted #e0ede7; font-size: 0.86rem;
+  }
+  .nutriente-row:last-child { border-bottom: none; }
+  .nutriente-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem; color: var(--verde-salud); font-weight: 700;
+  }
+
+  /* Impacto glucosa */
+  .glucosa-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--borde); }
+  .glucosa-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--texto-suave); margin-bottom: 8px;
+  }
+  .glucosa-text { font-size: 0.84rem; color: var(--texto-suave); line-height: 1.55; }
+
+  /* Técnicas */
+  .tecnicas-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--borde); }
+  .tecnicas-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--texto-suave); margin-bottom: 8px;
+  }
+  .tecnica-tag {
+    display: inline-block;
+    background: var(--verde-menta);
+    color: var(--verde-salud);
+    border: 1px solid var(--borde);
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 0.78rem; margin: 3px 3px 3px 0;
+  }
+  .tecnica-tag.evitar {
+    background: #fff3e0; color: #bf360c; border-color: #ffccbc;
+  }
+
+  /* QR section */
+  .qr-section {
+    background: var(--verde-salud);
+    border-radius: 12px; padding: 40px;
+    margin-bottom: 64px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 40px; align-items: center;
+  }
+  .qr-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem; color: white; margin-bottom: 10px;
+  }
+  .qr-text p { color: rgba(255,255,255,0.78); font-size: 0.95rem; max-width: 480px; }
+  .qr-code-wrap {
+    background: white; padding: 16px; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  #qrcode canvas, #qrcode img { border-radius: 4px; }
+  .qr-label {
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--texto-suave); text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    background: #0f3d27; color: rgba(255,255,255,0.6);
+    padding: 32px 40px; text-align: center;
+    font-size: 0.82rem;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+
+  /* Responsive */
+  @media (max-width: 680px) {
+    .hero { padding: 40px 20px 36px; }
+    .intro-inner { grid-template-columns: 1fr; padding: 28px 20px; }
+    .main-content { padding: 36px 20px; }
+    .qr-section { grid-template-columns: 1fr; }
+    .qr-code-wrap { justify-self: center; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Print styles */
+  @media print {
+    .card:hover { transform: none; box-shadow: none; }
+    body { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">Campaña · Prevención de Diabetes</div>
+    <h1>Guía de <em>Valor Nutrimental</em><br>e Índice Glucémico</h1>
+    <p>Información académica sobre el impacto de alimentos en la glucosa sanguínea, con técnicas culinarias recomendadas para personas en prevención o control de diabetes tipo 2.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span>Ingredientes</span>
+        <span>9 alimentos analizados</span>
+      </div>
+      <div class="hero-meta-item">
+        <span>Enfoque</span>
+        <span>Prevención de Diabetes T2</span>
+      </div>
+      <div class="hero-meta-item">
+        <span>Soporte</span>
+        <span>ADA · OPS · FAO</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro-section">
+  <div class="intro-inner">
+    <div class="intro-text">
+      <h2>¿Qué es el Índice Glucémico (IG)?</h2>
+      <p>El índice glucémico (IG) es una escala del 0 al 100 que mide la velocidad con la que un alimento eleva la glucosa en sangre comparado con glucosa pura. Elegir alimentos de IG bajo o moderado es una estrategia central en la prevención y el manejo de la diabetes tipo 2 (American Diabetes Association, 2023).</p>
+    </div>
+    <div class="ig-legend">
+      <h3>Clasificación del IG</h3>
+      <div class="ig-row"><div class="ig-dot bajo"></div><span><strong>IG Bajo (≤55):</strong> Elevación lenta de glucosa. Recomendado.</span></div>
+      <div class="ig-row"><div class="ig-dot medio"></div><span><strong>IG Moderado (56–69):</strong> Consumo con control de porción.</span></div>
+      <div class="ig-row"><div class="ig-dot alto"></div><span><strong>IG Alto (≥70):</strong> Eleva rápidamente la glucosa. Limitar.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main-content">
+  <h2 class="section-title">Análisis por Ingrediente</h2>
+
+  <div class="cards-grid" id="cardsContainer"></div>
+
+  <!-- QR SECTION -->
+  <div class="qr-section">
+    <div class="qr-text">
+      <h2>Escanea para Compartir</h2>
+      <p>Comparte esta guía nutricional con pacientes, colegas o familiares. El código QR dirige directamente a esta página para que pueda consultarse desde cualquier dispositivo.</p>
+    </div>
+    <div class="qr-code-wrap">
+      <div id="qrcode"></div>
+      <div class="qr-label">Escanear para ver guía</div>
+    </div>
+  </div>
+
+  <!-- REFERENCIAS -->
+  <section>
+    <h2 class="section-title">Referencias Bibliográficas</h2>
+    <div style="background:white;border:1px solid var(--borde);border-radius:10px;padding:28px;">
+      <p style="font-size:0.88rem;color:var(--texto-suave);line-height:1.9;">
+        American Diabetes Association. (2023). <em>Standards of Medical Care in Diabetes.</em> Diabetes Care, 46(Suppl. 1).<br>
+        Atkinson, F. S., Foster-Powell, K., & Brand-Miller, J. C. (2021). International Tables of Glycemic Index and Glycemic Load Values. <em>Diabetes Care</em>, 44(5).<br>
+        FAO/WHO. (2023). <em>Carbohydrates in Human Nutrition.</em> Food and Agriculture Organization.<br>
+        Jenkins, D. J. A. et al. (2022). Glycemic index and dietary fiber. <em>American Journal of Clinical Nutrition</em>, 115(2).<br>
+        Organización Panamericana de la Salud (OPS/OMS). (2022). <em>Prevención y control de enfermedades no transmisibles: nutrición y actividad física.</em>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Guía Nutrimental para Prevención de Diabetes</strong> · Material académico de difusión.<br>
+  Elaborado con base en guías ADA 2023, OPS y FAO. Consulta siempre a tu médico o nutriólogo.
+</footer>
+
+<script>
+const alimentos = [
+  {
+    nombre: "Jamón",
+    emoji: "🥩",
+    categoria: "Proteína procesada",
+    ig: "bajo",
+    ig_valor: "~15–25",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Proteína (100g)", valor: "16–18 g" },
+      { nombre: "Grasa total", valor: "4–6 g" },
+      { nombre: "Sodio", valor: "~1000 mg" },
+      { nombre: "Carbohidratos", valor: "1–2 g" },
+      { nombre: "Energía", valor: "~130 kcal" }
+    ],
+    glucosa: "Al ser proteína con mínimos carbohidratos, no genera picos glucémicos significativos. Sin embargo, su alto contenido en sodio y nitratos puede afectar la salud cardiovascular, factor relevante en pacientes con diabetes. Preferir versiones bajas en sodio.",
+    tecnicas: ["Horneado sin grasa", "Escalfado", "Salteado con verduras"],
+    evitar: ["Freír", "Ahumado en exceso"]
+  },
+  {
+    nombre: "Espinaca",
+    emoji: "🥬",
+    categoria: "Vegetal de hoja verde",
+    ig: "bajo",
+    ig_valor: "≤15",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Fibra (100g)", valor: "2.2 g" },
+      { nombre: "Hierro", valor: "2.7 mg" },
+      { nombre: "Vitamina K", valor: "483 µg" },
+      { nombre: "Magnesio", valor: "79 mg" },
+      { nombre: "Energía", valor: "~23 kcal" }
+    ],
+    glucosa: "Alimento de carga glucémica casi nula. Su alto contenido en fibra ralentiza la absorción de glucosa. El magnesio presente mejora la sensibilidad a la insulina. Considerada alimento de elección en dietas para prevención de diabetes tipo 2 (Jenkins et al., 2022).",
+    tecnicas: ["Crudo en ensalada", "Vapor (2–3 min)", "Salteado al wok"],
+    evitar: ["Hervir en exceso (pierde micronutrientes)"]
+  },
+  {
+    nombre: "Tomate Cherry",
+    emoji: "🍅",
+    categoria: "Fruto-vegetal",
+    ig: "bajo",
+    ig_valor: "15",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Vitamina C (100g)", valor: "19 mg" },
+      { nombre: "Licopeno", valor: "3.0 mg" },
+      { nombre: "Fibra", valor: "1.2 g" },
+      { nombre: "Carbohidratos", valor: "3.9 g" },
+      { nombre: "Energía", valor: "~18 kcal" }
+    ],
+    glucosa: "IG muy bajo con alta densidad de antioxidantes (licopeno, vitamina C) que protegen las células beta del páncreas del daño oxidativo. Su consumo regular se asocia con reducción del riesgo de diabetes tipo 2 según estudios observacionales de la OPS (2022).",
+    tecnicas: ["Crudo", "Rostizado al horno", "Confitado sin azúcar"],
+    evitar: ["Jugos con azúcar añadida"]
+  },
+  {
+    nombre: "Queso Panela",
+    emoji: "🧀",
+    categoria: "Lácteo fresco",
+    ig: "bajo",
+    ig_valor: "~27",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Proteína (100g)", valor: "18–20 g" },
+      { nombre: "Calcio", valor: "~400 mg" },
+      { nombre: "Grasa total", valor: "~7 g" },
+      { nombre: "Carbohidratos", valor: "2–3 g" },
+      { nombre: "Energía", valor: "~150 kcal" }
+    ],
+    glucosa: "Alto contenido proteico con carbohidratos mínimos: respuesta glucémica baja. El calcio y las proteínas del suero lácteo estimulan la secreción de insulina de forma eficiente. Alternativa recomendada frente a quesos maduros con más grasa saturada.",
+    tecnicas: ["Asado al comal", "Fresco en ensalada", "Horneado"],
+    evitar: ["Frito en abundante aceite"]
+  },
+  {
+    nombre: "Frambuesa",
+    emoji: "🫐",
+    categoria: "Fruto rojo",
+    ig: "bajo",
+    ig_valor: "25",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Fibra (100g)", valor: "6.5 g" },
+      { nombre: "Vitamina C", valor: "26 mg" },
+      { nombre: "Antocianinas", valor: "Alta cantidad" },
+      { nombre: "Carbohidratos", valor: "11.9 g" },
+      { nombre: "Energía", valor: "~52 kcal" }
+    ],
+    glucosa: "Fruta con una de las mayores concentraciones de fibra y antocianinas. Estos polifenoles inhiben enzimas digestivas (α-glucosidasa), reduciendo la velocidad de absorción de glucosa. Estudios recientes muestran que su consumo regular disminuye la HbA1c en prediabéticos.",
+    tecnicas: ["Fresca (sin procesar)", "Smoothie sin azúcar", "Topping en yogurt"],
+    evitar: ["Mermeladas azucaradas", "Jugos sin fibra"]
+  },
+  {
+    nombre: "Fresa",
+    emoji: "🍓",
+    categoria: "Fruto rojo",
+    ig: "bajo",
+    ig_valor: "40",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Vitamina C (100g)", valor: "58.8 mg" },
+      { nombre: "Fibra", valor: "2.0 g" },
+      { nombre: "Polifenoles", valor: "Concentración alta" },
+      { nombre: "Carbohidratos", valor: "7.7 g" },
+      { nombre: "Energía", valor: "~32 kcal" }
+    ],
+    glucosa: "IG moderado-bajo. La vitamina C actúa como antioxidante protegiendo vasos sanguíneos frecuentemente dañados en diabetes. Los flavonoides mejoran la sensibilidad a la insulina. Se recomienda consumir entera, no en jugo, para preservar el efecto de la fibra.",
+    tecnicas: ["Fresca entera", "Macedonias sin azúcar", "Laminada en avena"],
+    evitar: ["Con azúcar o miel añadida", "En almíbar"]
+  },
+  {
+    nombre: "Pepino",
+    emoji: "🥒",
+    categoria: "Vegetal acuoso",
+    ig: "bajo",
+    ig_valor: "15",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Agua (100g)", valor: "95 g" },
+      { nombre: "Vitamina K", valor: "16.4 µg" },
+      { nombre: "Fibra", valor: "0.5 g" },
+      { nombre: "Carbohidratos", valor: "3.6 g" },
+      { nombre: "Energía", valor: "~15 kcal" }
+    ],
+    glucosa: "Uno de los alimentos con menor impacto glucémico. Su altísimo contenido en agua ayuda a la hidratación celular sin aportar carga calórica. Contiene cucurbitacinas con propiedades antiinflamatorias relevantes en el contexto metabólico de la diabetes.",
+    tecnicas: ["Crudo en rodajas", "Encurtido sin azúcar", "En agua saborizada"],
+    evitar: ["Preparaciones con sal excesiva"]
+  },
+  {
+    nombre: "Yogurt Natural sin Azúcar",
+    emoji: "🥛",
+    categoria: "Lácteo fermentado",
+    ig: "bajo",
+    ig_valor: "35",
+    ig_label: "IG Bajo",
+    nutrientes: [
+      { nombre: "Proteína (100g)", valor: "3.5–10 g" },
+      { nombre: "Calcio", valor: "~120 mg" },
+      { nombre: "Probióticos", valor: "Lactobacillus, Bifidobacterium" },
+      { nombre: "Carbohidratos", valor: "4–5 g" },
+      { nombre: "Energía", valor: "~60 kcal" }
+    ],
+    glucosa: "Los probióticos del yogurt mejoran la microbiota intestinal, proceso vinculado con la regulación de la glucosa y la inflamación sistémica. El consumo regular de yogurt natural sin azúcar se asocia con reducción del 14% en riesgo de diabetes tipo 2 (ADA, 2023).",
+    tecnicas: ["Frío como base de bowls", "En marinadas", "Con fruta fresca"],
+    evitar: ["Yogures con azúcar añadida", "Saborizados industriales"]
+  },
+  {
+    nombre: "Granola",
+    emoji: "🌾",
+    categoria: "Cereal / Mix",
+    ig: "medio",
+    ig_valor: "45–65",
+    ig_label: "IG Moderado",
+    nutrientes: [
+      { nombre: "Fibra (100g)", valor: "5–7 g" },
+      { nombre: "Proteína", valor: "10–12 g" },
+      { nombre: "Carbohidratos", valor: "55–65 g" },
+      { nombre: "Grasa (nueces/semillas)", valor: "15–20 g" },
+      { nombre: "Energía", valor: "~450 kcal" }
+    ],
+    glucosa: "IG variable según ingredientes. La granola con avena integral, nueces y sin azúcar añadida ofrece fibra soluble (β-glucano) que regula la absorción de glucosa. Sin embargo, las versiones comerciales pueden tener IG alto por miel o azúcar. Control de porción esencial: max. 30–40 g.",
+    tecnicas: ["Como topping (30–40 g)", "Mezclado en yogurt natural", "Horneado casero sin azúcar"],
+    evitar: ["Versiones comerciales azucaradas", "Porciones grandes sin control"]
+  }
+];
+
+function renderCards() {
+  const container = document.getElementById('cardsContainer');
+  alimentos.forEach((a, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = `${i * 0.08}s`;
+
+    const nutrientesHTML = a.nutrientes.map(n =>
+      `<div class="nutriente-row"><span>${n.nombre}</span><span class="nutriente-val">${n.valor}</span></div>`
+    ).join('');
+
+    const tecnicasHTML = a.tecnicas.map(t =>
+      `<span class="tecnica-tag">✓ ${t}</span>`
+    ).join('');
+
+    const evitarHTML = a.evitar.map(e =>
+      `<span class="tecnica-tag evitar">✗ ${e}</span>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-emoji">${a.emoji}</span>
+        <div class="card-title-wrap">
+          <div class="card-name">${a.nombre}</div>
+          <div class="card-category">${a.categoria}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="ig-badge ${a.ig}">
+          <span>●</span> ${a.ig_label} · IG ${a.ig_valor}
+        </div>
+        <div class="nutrientes-label">Valor nutrimental (por 100g)</div>
+        ${nutrientesHTML}
+        <div class="glucosa-section">
+          <div class="glucosa-label">Impacto en glucosa sanguínea</div>
+          <p class="glucosa-text">${a.glucosa}</p>
+        </div>
+        <div class="tecnicas-section">
+          <div class="tecnicas-label">Técnicas recomendadas</div>
+          ${tecnicasHTML}
+          <div style="margin-top:8px;">${evitarHTML}</div>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function generateQR() {
+  const qrDiv = document.getElementById('qrcode');
+  new QRCode(qrDiv, {
+    text: window.location.href || "https://guia-diabetes-nutrimental.mx",
+    width: 140,
+    height: 140,
+    colorDark: "#1a6b4a",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+renderCards();
+generateQR();
+</script>
+</body>
+</html>
